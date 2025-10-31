@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jescobarT3.Views.Registro"
+             Title="Registro">
+
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BackgroundColor" Value="#f0f0f0"/>
+            <Setter Property="PlaceholderColor" Value="Gray"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HorizontalOptions" Value="Start"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="BackgroundColor" Value="#f0f0f0"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout>
+
+            <Image Source="https://sbsconsulting.com.ec/wp-content/uploads/2018/01/LOGO-UISRAEL-768x209.png"
+                   MaximumHeightRequest="300"/>
+
+            <Label Text="INGRESO DE CONTACTO"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#007ACC"
+                   Margin="10"/>
+
+            <Grid Padding="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Label Text="Identificación:" Grid.Row="0" Grid.Column="0"/>
+                <Picker x:Name="pickerIdentificacion" Grid.Row="0" Grid.Column="1" Title="   ">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>CI</x:String>
+                            <x:String>RUC</x:String>
+                            <x:String>Pasaporte</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Entry x:Name="entryIdentificacion"
+                       Grid.Row="1"
+                       Grid.Column="1"
+                       Placeholder="Ingrese número o código"
+                       Keyboard="Numeric"
+                       TextChanged="OnIdentificacionChanged"/>
+
+                <Label Text="Nombres:" Grid.Row="2" Grid.Column="0"/>
+                <Entry x:Name="entryNombres" Grid.Row="2" Grid.Column="1"/>
+
+                <Label Text="Apellidos:" Grid.Row="3" Grid.Column="0"/>
+                <Entry x:Name="entryApellidos" Grid.Row="3" Grid.Column="1"/>
+
+                <Label Text="Fecha:" Grid.Row="4" Grid.Column="0"/>
+                <DatePicker x:Name="dateFecha" Grid.Row="4" Grid.Column="1"/>
+
+                <Label Text="Correo:" Grid.Row="5" Grid.Column="0"/>
+                <Entry x:Name="entryCorreo" Grid.Row="5" Grid.Column="1" Keyboard="Email"/>
+
+                <Label Text="Salario:" Grid.Row="6" Grid.Column="0"/>
+                <Entry x:Name="entrySalario" Grid.Row="6" Grid.Column="1" Keyboard="Numeric"/>
+            </Grid>
+
+            <Button x:Name="btnGuardar"
+                    Text="Guardar"
+                    BackgroundColor="#2b8a3e"
+                    TextColor="White"
+                    Margin="10"
+                    Clicked="btnGuardar_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
